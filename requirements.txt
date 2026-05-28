@@ -1,0 +1,30 @@
+# ===== Manejo de datos =====
+pyarrow>=15.0.0          # Lectura/escritura eficiente de archivos Parquet
+pandas>=2.1.0            # Análisis tabular (para exploración)
+numpy>=1.26.0
+
+# ===== Google Cloud =====
+google-cloud-storage>=2.14.0    # Cliente para Cloud Storage (Data Lake)
+google-cloud-bigquery>=3.17.0   # Cliente para BigQuery (Data Warehouse)
+google-cloud-pubsub>=2.19.0     # Cliente para Pub/Sub (streaming, Parcial III)
+
+# ===== Apache Beam (versión 2 del ETL — Dataflow) =====
+apache-beam[gcp]>=2.55.0
+
+# ===== Utilidades =====
+requests>=2.31.0         # HTTP para descargas
+python-dotenv>=1.0.0     # Carga de variables desde .env
+pyyaml>=6.0.1            # Lectura del config.yaml
+tqdm>=4.66.0             # Barras de progreso (descargas)
+
+# ===== Logging estructurado =====
+structlog>=24.1.0
+
+# ===== Notebooks (opcional) =====
+jupyterlab>=4.0.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# ===== Testing =====
+pytest>=8.0.0
+pytest-cov>=4.1.0

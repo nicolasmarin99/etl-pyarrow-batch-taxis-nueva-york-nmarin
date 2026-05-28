@@ -1,0 +1,56 @@
+# Variables de entorno y credenciales (NUNCA subir)
+.env
+.env.local
+*.json
+!package.json
+!package-lock.json
+service-account-key.json
+credentials.json
+gcp-key.json
+
+# Entornos virtuales de Python
+.venv/
+venv/
+env/
+ENV/
+
+# Cache de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Datos reales (los archivos pesados van a GCS, no a Git)
+data/raw/*.parquet
+data/clean/*.parquet
+data/clean/*.csv
+!data/samples/*.parquet
+!data/samples/*.csv
+!data/.gitkeep
+
+# Logs
+logs/*.log
+logs/*.txt
+!logs/.gitkeep
+
+# Notebooks: limpiar outputs antes de commit
+.ipynb_checkpoints/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+
+# Build / distribución
+build/
+dist/
+*.egg

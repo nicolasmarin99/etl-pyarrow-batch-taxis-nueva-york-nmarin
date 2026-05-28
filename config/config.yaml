@@ -1,0 +1,51 @@
+# ====================================================================
+# Configuración general del proyecto Big Data — Taxis NY
+# Los valores sensibles (credenciales, IDs) viven en .env
+# Aquí solo va configuración no sensible y reglas de negocio.
+# ====================================================================
+
+# --- Rango temporal de los datos a procesar ---
+date_range:
+  start_year: 2022
+  start_month: 1
+  end_year: 2024
+  end_month: 4   # según el caso, la fuente tiene hasta abril 2024
+
+# --- Estructura de carpetas en Cloud Storage ---
+gcs_paths:
+  # Patrón de ruta dentro del bucket raw (Bronze)
+  raw_pattern: "yellow_tripdata/year={year}/month={month:02d}/yellow_tripdata_{year}-{month:02d}.parquet"
+  # Patrón en el bucket clean (Silver)
+  clean_pattern: "yellow_tripdata/year={year}/month={month:02d}/yellow_tripdata_clean_{year}-{month:02d}.parquet"
+
+# --- Reglas de calidad y limpieza ---
+quality_rules:
+  # Eliminar viajes con tarifas negativas o cero
+  min_fare_amount: 0.01
+  # Eliminar viajes con distancia cero
+  min_trip_distance_miles: 0.01
+  # Tope superior razonable (para eliminar outliers)
+  max_fare_amount: 1000.00
+  max_trip_distance_miles: 200.00
+  # Columnas obligatorias (si faltan, se descarta la fila)
+  required_columns:
+    - tpep_pickup_datetime
+    - tpep_dropoff_datetime
+    - passenger_count
+    - trip_distance
+    - fare_amount
+    - total_amount
+
+# --- Esquema de la tabla en BigQuery ---
+bigquery_schema:
+  table_name: yellow_trips
+  partition_field: pickup_date     # particionamiento por día
+  partition_type: DAY
+  clustering_fields:
+    - PULocationID
+    - DOLocationID
+
+# --- Reintentos y timeouts ---
+retries:
+  download_max_attempts: 3
+  download_backoff_seconds: 5
